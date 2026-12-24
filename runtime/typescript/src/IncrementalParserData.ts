@@ -18,12 +18,12 @@ function findChangedTokenInRange(
 	rangeLow: number,
 	rangeHigh: number,
 ) {
-	let low: number = 0;
+	let low = 0;
 	let high: number = array.length - 1;
 
 	while (low <= high) {
-		let mid: number = (low + high) >>> 1;
-		let midVal: number = array[mid];
+		const mid: number = (low + high) >>> 1;
+		const midVal: number = array[mid];
 
 		if (midVal >= rangeLow) {
 			// If we found something in the range, terminate.
@@ -42,12 +42,12 @@ function findChangedTokenInRange(
 // Given a token index in the old token stream, and an array of token changes, see what the
 // new token index should be.
 function findAdjustedTokenIndex(array: TokenOffsetRange[], tokenIndex: number) {
-	let low: number = 0;
+	let low = 0;
 	let high: number = array.length - 1;
 
 	while (low <= high) {
-		let mid: number = (low + high) >>> 1;
-		let midVal: TokenOffsetRange = array[mid];
+		const mid: number = (low + high) >>> 1;
+		const midVal: TokenOffsetRange = array[mid];
 		// Ranges are not overlapping so if it contains this token, it is the correct offset.
 		if (tokenIndex >= midVal.interval.a) {
 			// If we found something in the range, terminate.
@@ -107,7 +107,7 @@ export class IncrementalParserData {
 
 	/* This is the set of tokens that changed in any way. We do not use IntervalSet ATM,
 	   we would need a function that operates like the binary search. Since IntervalSet
-	   is a port, i didn't want to modify it.  */
+	   is a port, i didn't want to modify it.  */
 	private changedTokens: number[] = [];
 
 	/* This is the set of token changes that were specified by the user.  */
@@ -153,8 +153,8 @@ export class IncrementalParserData {
 		}
 		// Construct ranges for the token change offsets, and changed token intervals.
 		let indexOffset = 0;
-		let tokenOffsets: TokenOffsetRange[] = [];
-		for (let tokenChange of this.tokenChanges) {
+		const tokenOffsets: TokenOffsetRange[] = [];
+		for (const tokenChange of this.tokenChanges) {
 			let indexToPush = 0;
 			if (tokenChange.changeType === TokenChangeType.CHANGED) {
 				this.changedTokens.push(tokenChange.newToken!.tokenIndex);
@@ -179,8 +179,8 @@ export class IncrementalParserData {
 			}
 			// End the previous range at the token index right before us
 			if (tokenOffsets.length !== 0) {
-				let lastIdx = tokenOffsets.length - 1;
-				let lastItem = tokenOffsets[lastIdx];
+				const lastIdx = tokenOffsets.length - 1;
+				const lastItem = tokenOffsets[lastIdx];
 				lastItem.interval = Interval.of(
 					lastItem.interval.a,
 					indexToPush - 1,
@@ -196,8 +196,8 @@ export class IncrementalParserData {
 		// End the final range at length of the old token stream. That is the
 		// last possible thing we need to offset.
 		if (tokenOffsets.length !== 0) {
-			let lastIdx = tokenOffsets.length - 1;
-			let lastItem = tokenOffsets[lastIdx];
+			const lastIdx = tokenOffsets.length - 1;
+			const lastItem = tokenOffsets[lastIdx];
 			lastItem.interval = Interval.of(
 				lastItem.interval.a,
 				maxOldTokenIndex,
@@ -222,9 +222,9 @@ export class IncrementalParserData {
 		}
 
 		// See if any changed token exists in our upper, lower bounds.
-		let start = ctx.minTokenIndex;
-		let end = ctx.maxTokenIndex;
-		let result = findChangedTokenInRange(this.changedTokens, start, end);
+		const start = ctx.minTokenIndex;
+		const end = ctx.maxTokenIndex;
+		const result = findChangedTokenInRange(this.changedTokens, start, end);
 		if (result !== -1) {
 			return true;
 		}
@@ -276,7 +276,7 @@ export class IncrementalParserData {
 		// a future optimization.  We also could just allow passing in
 		// constructed maps if this turns out to be slow.
 		this.tokenStream.fill();
-		let listener = new IncrementalParserData.ParseTreeProcessor(this);
+		const listener = new IncrementalParserData.ParseTreeProcessor(this);
 		ParseTreeWalker.DEFAULT.walk(listener, tree);
 	}
 
@@ -306,12 +306,12 @@ export class IncrementalParserData {
 			 * @param oldTokenIndex Token index in old stream.
 			 */
 			private getAdjustedToken(oldTokenIndex: number): Token | undefined {
-				let newTokenIndex = findAdjustedTokenIndex(
+				const newTokenIndex = findAdjustedTokenIndex(
 					this.tokenOffsets,
 					oldTokenIndex,
 				);
 				if (newTokenIndex !== undefined) {
-					let syncableStream = this.tokenStream;
+					const syncableStream = this.tokenStream;
 					// We filled the stream before the walk
 					return syncableStream.get(newTokenIndex);
 				}
@@ -354,13 +354,13 @@ export class IncrementalParserData {
 			 * @param ctx The rule context to adjust the start/stop tokens of.
 			 */
 			private adjustStartStop(ctx: IncrementalParserRuleContext) {
-				let newToken = this.getAdjustedToken(ctx.start.tokenIndex);
+				const newToken = this.getAdjustedToken(ctx.start.tokenIndex);
 				if (newToken) {
 					ctx._start = newToken;
 				}
 
 				if (ctx.stop) {
-					let newToken = this.getAdjustedToken(ctx.stop.tokenIndex);
+					const newToken = this.getAdjustedToken(ctx.stop.tokenIndex);
 					if (newToken) {
 						ctx._stop = newToken;
 					}
@@ -371,7 +371,7 @@ export class IncrementalParserData {
 			 * Main entry point for this walker.
 			 */
 			public enterEveryRule(ctx: ParserRuleContext) {
-				let incCtx = ctx as IncrementalParserRuleContext;
+				const incCtx = ctx as IncrementalParserRuleContext;
 				// Don't bother adjusting rule contexts that we can't possibly
 				// reuse. Also don't touch contexts without an epoch. They must
 				// represent something the incremental parser never saw,
@@ -379,7 +379,7 @@ export class IncrementalParserData {
 				if (incCtx.epoch === -1) {
 					return;
 				}
-				let mayNeedAdjustment =
+				const mayNeedAdjustment =
 					this.tokenOffsets && this.tokenOffsets.length !== 0;
 				if (mayNeedAdjustment) {
 					this.adjustMinMax(incCtx);
@@ -388,7 +388,7 @@ export class IncrementalParserData {
 					if (mayNeedAdjustment) {
 						this.adjustStartStop(incCtx);
 					}
-					let key = this.incrementalData.getKeyFromContext(incCtx);
+					const key = this.incrementalData.getKeyFromContext(incCtx);
 					this.ruleStartMap.set(key, incCtx);
 				}
 			}

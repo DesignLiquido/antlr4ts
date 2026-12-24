@@ -199,8 +199,8 @@ describe("TestIncremental", function () {
 		parseTree: IncrementalParserRuleContext,
 		expectations: XPathExpectation[],
 	) {
-		for (let expectation of expectations) {
-			for (let XPathMatch of XPath.findAll(
+		for (const expectation of expectations) {
+			for (const XPathMatch of XPath.findAll(
 				parseTree,
 				expectation.xpathRule,
 				parser,
@@ -210,7 +210,7 @@ describe("TestIncremental", function () {
 					"Class of context is wrong",
 				);
 
-				let incCtx = XPathMatch as IncrementalParserRuleContext;
+				const incCtx = XPathMatch as IncrementalParserRuleContext;
 				assert.strictEqual(
 					incCtx.toStringTree(parser),
 					expectation.tree,
@@ -266,12 +266,12 @@ describe("TestIncremental", function () {
 	// Test that the incremental parser works in non-incremental mode.
 	it("testBasicIncrementalParse", function () {
 		// Create a parser and verify the result is sane
-		let inputStream = CharStreams.fromString(SAMPLE_TEXT_1);
-		let lexer = new TestIncremental1Lexer(inputStream);
-		let tokenStream = new IncrementalTokenStream(lexer);
-		let parser = new TestIncremental1Parser(tokenStream);
-		let startingEpoch = parser.parserEpoch;
-		let firstTree = parser.program();
+		const inputStream = CharStreams.fromString(SAMPLE_TEXT_1);
+		const lexer = new TestIncremental1Lexer(inputStream);
+		const tokenStream = new IncrementalTokenStream(lexer);
+		const parser = new TestIncremental1Parser(tokenStream);
+		const startingEpoch = parser.parserEpoch;
+		const firstTree = parser.program();
 
 		// Make sure the parse tree text is right
 		assert.strictEqual(firstTree.toStringTree(parser), EXPECTED_TREE_1);
@@ -295,11 +295,11 @@ describe("TestIncremental", function () {
 		let lexer = new TestIncremental1Lexer(inputStream);
 		let tokenStream = new IncrementalTokenStream(lexer);
 		let parser = new TestIncremental1Parser(tokenStream);
-		let startingEpoch = parser.parserEpoch;
-		let firstTree = parser.program();
+		const startingEpoch = parser.parserEpoch;
+		const firstTree = parser.program();
 
 		// Add the correct epoch to all expectations
-		for (let expectation of CHILD_EXPECTATIONS_1) {
+		for (const expectation of CHILD_EXPECTATIONS_1) {
 			expectation.epoch = startingEpoch;
 		}
 
@@ -318,16 +318,16 @@ describe("TestIncremental", function () {
 		);
 
 		// Add the correct epoch to all expectations
-		for (let expectation of CHILD_EXPECTATIONS_1) {
+		for (const expectation of CHILD_EXPECTATIONS_1) {
 			expectation.epoch = startingEpoch;
 		}
 		// Reparse with no changes
 		inputStream = CharStreams.fromString(SAMPLE_TEXT_1);
 		lexer = new TestIncremental1Lexer(inputStream);
 		tokenStream = new IncrementalTokenStream(lexer);
-		let parserData = new IncrementalParserData(tokenStream, [], firstTree);
+		const parserData = new IncrementalParserData(tokenStream, [], firstTree);
 		parser = new TestIncremental1Parser(tokenStream, parserData);
-		let secondTree = parser.program();
+		const secondTree = parser.program();
 		// Make sure the parse tree text is right
 		assert.strictEqual(secondTree.toStringTree(parser), EXPECTED_TREE_1);
 
@@ -354,10 +354,10 @@ describe("TestIncremental", function () {
 		let lexer = new TestIncremental1Lexer(inputStream);
 		let tokenStream = new IncrementalTokenStream(lexer);
 		let parser = new TestIncremental1Parser(tokenStream);
-		let startingEpoch = parser.parserEpoch;
-		let firstTree = parser.program();
+		const startingEpoch = parser.parserEpoch;
+		const firstTree = parser.program();
 		// Add the correct epoch to all expectations
-		for (let expectation of CHILD_EXPECTATIONS_1) {
+		for (const expectation of CHILD_EXPECTATIONS_1) {
 			expectation.epoch = startingEpoch;
 		}
 		// Make sure the parse tree text is right
@@ -374,16 +374,16 @@ describe("TestIncremental", function () {
 			CHILD_EXPECTATIONS_1,
 		);
 		// Add the correct epoch to all expectations
-		for (let expectation of CHILD_EXPECTATIONS_2) {
+		for (const expectation of CHILD_EXPECTATIONS_2) {
 			expectation.epoch = startingEpoch;
 		}
 		// Reparse with a delete
-		let oldTokens = tokenStream.getTokens();
+		const oldTokens = tokenStream.getTokens();
 		inputStream = CharStreams.fromString(SAMPLE_DELETED_TEXT_2);
 		lexer = new TestIncremental1Lexer(inputStream);
 		tokenStream = new IncrementalTokenStream(lexer);
 		// Note that the whitespace tokens must be marked even though they are hidden from the parser.
-		let parserData = new IncrementalParserData(
+		const parserData = new IncrementalParserData(
 			tokenStream,
 			[
 				{ changeType: TokenChangeType.REMOVED, oldToken: oldTokens[3] },
@@ -392,8 +392,8 @@ describe("TestIncremental", function () {
 			firstTree,
 		);
 		parser = new TestIncremental1Parser(tokenStream, parserData);
-		let secondEpoch = parser.parserEpoch;
-		let secondTree = parser.program();
+		const secondEpoch = parser.parserEpoch;
+		const secondTree = parser.program();
 		// Make sure the parse tree text is right
 		assert.strictEqual(secondTree.toStringTree(parser), EXPECTED_TREE_2);
 
@@ -419,10 +419,10 @@ describe("TestIncremental", function () {
 		let lexer = new TestIncremental1Lexer(inputStream);
 		let tokenStream = new IncrementalTokenStream(lexer);
 		let parser = new TestIncremental1Parser(tokenStream);
-		let startingEpoch = parser.parserEpoch;
-		let firstTree = parser.program();
+		const startingEpoch = parser.parserEpoch;
+		const firstTree = parser.program();
 		// Add the correct epoch to all expectations
-		for (let expectation of CHILD_EXPECTATIONS_1) {
+		for (const expectation of CHILD_EXPECTATIONS_1) {
 			expectation.epoch = startingEpoch;
 		}
 		// Make sure the parse tree text is right
@@ -440,14 +440,14 @@ describe("TestIncremental", function () {
 		);
 
 		// Reparse with a delete
-		let oldTokens = tokenStream.getTokens();
+		const oldTokens = tokenStream.getTokens();
 		inputStream = CharStreams.fromString(SAMPLE_ADDED_TEXT_3);
 		lexer = new TestIncremental1Lexer(inputStream);
 		tokenStream = new IncrementalTokenStream(lexer);
 		// Force load all tokens
 		tokenStream.fill();
 		// Note that the whitespace tokens must be marked even though they are hidden from the parser.
-		let parserData = new IncrementalParserData(
+		const parserData = new IncrementalParserData(
 			tokenStream,
 			[
 				{
@@ -462,16 +462,16 @@ describe("TestIncremental", function () {
 			firstTree,
 		);
 		parser = new TestIncremental1Parser(tokenStream, parserData);
-		let secondEpoch = parser.parserEpoch;
+		const secondEpoch = parser.parserEpoch;
 		// Add the correct epoch to all expectations
-		for (let expectation of CHILD_EXPECTATIONS_3) {
+		for (const expectation of CHILD_EXPECTATIONS_3) {
 			expectation.epoch = startingEpoch;
 		}
 		CHILD_EXPECTATIONS_3[
 			CHILD_EXPECTATIONS_3.length - 1
 		].epoch = secondEpoch;
 
-		let secondTree = parser.program();
+		const secondTree = parser.program();
 		// Make sure the parse tree text is right
 		assert.strictEqual(secondTree.toStringTree(parser), EXPECTED_TREE_3);
 
@@ -494,12 +494,12 @@ describe("TestIncremental", function () {
 	// Test that the incremental parser works in non-incremental mode.
 	it("testJavaIncrementalParse", function () {
 		// Create a parser and verify the result is sane
-		let inputStream = CharStreams.fromString(JAVA_PROGRAM_1);
-		let lexer = new TestIncrementalJavaLexer(inputStream);
-		let tokenStream = new IncrementalTokenStream(lexer);
-		let parser = new TestIncrementalJavaParser(tokenStream);
-		let startingEpoch = parser.parserEpoch;
-		let firstTree = parser.compilationUnit();
+		const inputStream = CharStreams.fromString(JAVA_PROGRAM_1);
+		const lexer = new TestIncrementalJavaLexer(inputStream);
+		const tokenStream = new IncrementalTokenStream(lexer);
+		const parser = new TestIncrementalJavaParser(tokenStream);
+		const startingEpoch = parser.parserEpoch;
+		const firstTree = parser.compilationUnit();
 
 		// Make sure the parse tree text is right
 		assert.strictEqual(
@@ -516,12 +516,12 @@ describe("TestIncremental", function () {
 	// Test that reparsing with no changes reuses the parse tree
 	it("testJavaIncrementalReparse", function () {
 		// Create a parser and verify the result is sane
-		let inputStream = CharStreams.fromString(JAVA_PROGRAM_1);
+		const inputStream = CharStreams.fromString(JAVA_PROGRAM_1);
 		let lexer = new TestIncrementalJavaLexer(inputStream);
 		let tokenStream = new IncrementalTokenStream(lexer);
 		let parser = new TestIncrementalJavaParser(tokenStream);
-		let startingEpoch = parser.parserEpoch;
-		let firstTree = parser.compilationUnit();
+		const startingEpoch = parser.parserEpoch;
+		const firstTree = parser.compilationUnit();
 
 		// Make sure the parse tree text is right
 		assert.strictEqual(
@@ -537,9 +537,9 @@ describe("TestIncremental", function () {
 		// Reparse with no changesinputStream = CharStreams.fromString(JAVA_PROGRAM_1);
 		lexer = new TestIncrementalJavaLexer(inputStream);
 		tokenStream = new IncrementalTokenStream(lexer);
-		let parserData = new IncrementalParserData(tokenStream, [], firstTree);
+		const parserData = new IncrementalParserData(tokenStream, [], firstTree);
 		parser = new TestIncrementalJavaParser(tokenStream, parserData);
-		let secondTree = parser.compilationUnit();
+		const secondTree = parser.compilationUnit();
 		// Make sure the parse tree text is right
 		assert.strictEqual(
 			secondTree.toStringTree(parser),
@@ -564,8 +564,8 @@ describe("TestIncremental", function () {
 		let lexer = new TestIncrementalJavaLexer(inputStream);
 		let tokenStream = new IncrementalTokenStream(lexer);
 		let parser = new TestIncrementalJavaParser(tokenStream);
-		let startingEpoch = parser.parserEpoch;
-		let firstTree = parser.compilationUnit();
+		const startingEpoch = parser.parserEpoch;
+		const firstTree = parser.compilationUnit();
 
 		// Make sure the parse tree text is right
 		assert.strictEqual(
@@ -577,12 +577,12 @@ describe("TestIncremental", function () {
 		assert.strictEqual(firstTree.start.tokenIndex, 0);
 		assert.strictEqual(firstTree.stop!.tokenIndex, 26);
 		assert.ok(firstTree instanceof IncrementalParserRuleContext);
-		let oldTokens = tokenStream.getTokens();
+		const oldTokens = tokenStream.getTokens();
 		inputStream = CharStreams.fromString(JAVA_PROGRAM_2);
 		lexer = new TestIncrementalJavaLexer(inputStream);
 		tokenStream = new IncrementalTokenStream(lexer);
 		tokenStream.fill();
-		let parserData = new IncrementalParserData(
+		const parserData = new IncrementalParserData(
 			tokenStream,
 			[
 				{
@@ -594,8 +594,8 @@ describe("TestIncremental", function () {
 			firstTree,
 		);
 		parser = new TestIncrementalJavaParser(tokenStream, parserData);
-		let secondEpoch = parser.parserEpoch;
-		let secondTree = parser.compilationUnit();
+		const secondEpoch = parser.parserEpoch;
+		const secondTree = parser.compilationUnit();
 		// Make sure the parse tree text is right
 		assert.strictEqual(
 			secondTree.toStringTree(parser),

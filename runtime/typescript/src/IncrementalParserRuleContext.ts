@@ -61,7 +61,7 @@ export class IncrementalParserRuleContext extends ParserRuleContext {
 		}
 		let n = 1;
 		if (this._parent) {
-			let parentDepth = this._parent.depth();
+			const parentDepth = this._parent.depth();
 			this.cachedParent = this._parent;
 			this.cachedDepth = n = parentDepth + 1;
 		} else {

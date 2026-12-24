@@ -13,8 +13,8 @@ export class IncrementalTokenStream extends CommonTokenStream {
 	 * ANTLR looks at the same tokens alot, and this avoids recalculating the
 	 * interval when the position and lookahead number doesn't move.
 	 */
-	private lastP: number = -1;
-	private lastK: number = -1;
+	private lastP = -1;
+	private lastK = -1;
 
 	/**
 	 * This tracks the min/max token index looked at since the value was reset.
@@ -57,14 +57,14 @@ export class IncrementalTokenStream extends CommonTokenStream {
 	 * This is an override of the base LT function that tracks the minimum/maximum token index looked at.
 	 */
 	public LT(k: number): Token {
-		let result = super.LT(k);
+		const result = super.LT(k);
 		// Adjust the top of the minimum maximum stack if the position/lookahead amount changed.
 		if (
 			this.minMaxStack.length !== 0 &&
 			(this.lastP !== this.p || this.lastK !== k)
 		) {
-			let lastIdx = this.minMaxStack.length - 1;
-			let stackItem = this.minMaxStack[lastIdx];
+			const lastIdx = this.minMaxStack.length - 1;
+			const stackItem = this.minMaxStack[lastIdx];
 			this.minMaxStack[lastIdx] = stackItem.union(
 				Interval.of(result.tokenIndex, result.tokenIndex),
 			);

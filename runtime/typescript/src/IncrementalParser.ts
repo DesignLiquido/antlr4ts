@@ -31,7 +31,7 @@ import { ParseTreeListener } from "./tree/ParseTreeListener";
 export abstract class IncrementalParser extends Parser
 	implements ParseTreeListener {
 	// Current parser epoch. Incremented every time a new incremental parser is created.
-	private static _GLOBAL_PARSER_EPOCH: number = 0;
+	private static _GLOBAL_PARSER_EPOCH = 0;
 	public static get GLOBAL_PARSER_EPOCH() {
 		return this._GLOBAL_PARSER_EPOCH;
 	}
@@ -54,14 +54,14 @@ export abstract class IncrementalParser extends Parser
 
 	// Push the current token data onto the min max stack for the stream.
 	private pushCurrentTokenToMinMax() {
-		let incStream = this.inputStream as IncrementalTokenStream;
-		let token = this._input.LT(1);
+		const incStream = this.inputStream as IncrementalTokenStream;
+		const token = this._input.LT(1);
 		incStream.pushMinMax(token.tokenIndex, token.tokenIndex);
 	}
 
 	// Pop the min max stack the stream is using and return the interval.
 	private popCurrentMinMax(ctx: IncrementalParserRuleContext) {
-		let incStream = this.inputStream as IncrementalTokenStream;
+		const incStream = this.inputStream as IncrementalTokenStream;
 		return incStream.popMinMax();
 	}
 
@@ -81,7 +81,7 @@ export abstract class IncrementalParser extends Parser
 			return undefined;
 		}
 		// See if we have seen this state before at this starting point.
-		let existingCtx = this.parseData.tryGetContext(
+		const existingCtx = this.parseData.tryGetContext(
 			parentCtx ? parentCtx.depth() + 1 : 1,
 			state,
 			ruleIndex,
@@ -97,7 +97,7 @@ export abstract class IncrementalParser extends Parser
 		}
 		// Everything checked out, reuse the rule context - we add it to the
 		// parent context as enterRule would have;
-		let parent = this._ctx as IncrementalParserRuleContext | undefined;
+		const parent = this._ctx as IncrementalParserRuleContext | undefined;
 		// add current context to parent if we have a parent
 		if (parent != null) {
 			parent.addChild(existingCtx);
@@ -112,7 +112,7 @@ export abstract class IncrementalParser extends Parser
 	 * @param ctx Context to union interval into.
 	 */
 	private popAndHandleMinMax(ctx: IncrementalParserRuleContext) {
-		let interval = this.popCurrentMinMax(ctx);
+		const interval = this.popCurrentMinMax(ctx);
 		ctx.minMaxTokenIndex = ctx.minMaxTokenIndex.union(interval);
 		// Returning interval is wrong because there may have been child
 		// intervals already merged into this ctx.
@@ -134,9 +134,9 @@ export abstract class IncrementalParser extends Parser
 		ruleIndex: number,
 	): void {
 		// This context becomes the child
-		let previous = this._ctx as IncrementalParserRuleContext;
+		const previous = this._ctx as IncrementalParserRuleContext;
 		// The incoming context becomes the parent
-		let incLocalCtx = localctx as IncrementalParserRuleContext;
+		const incLocalCtx = localctx as IncrementalParserRuleContext;
 		incLocalCtx.minMaxTokenIndex = incLocalCtx.minMaxTokenIndex.union(
 			previous.minMaxTokenIndex,
 		);
@@ -151,7 +151,7 @@ export abstract class IncrementalParser extends Parser
 	public enterEveryRule(ctx: ParserRuleContext) {
 		// During rule entry, we push a new min/max token state.
 		this.pushCurrentTokenToMinMax();
-		let incCtx = ctx as IncrementalParserRuleContext;
+		const incCtx = ctx as IncrementalParserRuleContext;
 		incCtx.epoch = this.parserEpoch;
 	}
 	public exitEveryRule(ctx: ParserRuleContext) {
@@ -159,12 +159,12 @@ export abstract class IncrementalParser extends Parser
 		// and then merge the current context interval into our parent.
 
 		// First merge with the interval on the top of the stack.
-		let incCtx = ctx as IncrementalParserRuleContext;
-		let interval = this.popAndHandleMinMax(incCtx);
+		const incCtx = ctx as IncrementalParserRuleContext;
+		const interval = this.popAndHandleMinMax(incCtx);
 
 		// Now merge with our parent interval.
 		if (incCtx._parent) {
-			let parentIncCtx = incCtx._parent as IncrementalParserRuleContext;
+			const parentIncCtx = incCtx._parent as IncrementalParserRuleContext;
 			parentIncCtx.minMaxTokenIndex = parentIncCtx.minMaxTokenIndex.union(
 				interval,
 			);
