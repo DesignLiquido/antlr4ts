@@ -2,14 +2,9 @@ module.exports = {
   testEnvironment: "node",
   moduleNameMapper: {
     "^antlr4ts$": "<rootDir>/runtime/typescript/dist/index.js",
-    "^mocha$": "<rootDir>/test/jest-mocha-shim.js",
   },
-  testMatch: ["<rootDir>/test/dist/**/Test*.js"],
-  testPathIgnorePatterns: [
-    "[\\\\/]node_modules[\\\\/]",
-    "[\\\\/]gen[\\\\/]",
-    "(Lexer|Parser|Listener|Visitor)\\.js$",
-  ],
+  testMatch: ["<rootDir>/test/dist/**/*.test.js"],
+  testPathIgnorePatterns: ["/node_modules/"],
   coverageDirectory: "coverage",
   coverageReporters: ["text", "lcov", "html"],
   collectCoverageFrom: [
