@@ -35,7 +35,9 @@ jobs:
           cache: npm
 
       - name: Install dependencies and build tool
-        run: npm install
+        run: |
+          npm install --ignore-scripts
+          npx lerna bootstrap --no-ci
 
       - name: Generate ANTLR4 TypeScript parsers
         run: npm run antlr
