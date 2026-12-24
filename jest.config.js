@@ -4,7 +4,11 @@ module.exports = {
     "^antlr4ts$": "<rootDir>/runtime/typescript/dist/index.js",
   },
   testMatch: ["<rootDir>/test/dist/**/Test*.js"],
-  testPathIgnorePatterns: ["/node_modules/"],
+  testPathIgnorePatterns: [
+    "[\\\\/]node_modules[\\\\/]",
+    "[\\\\/]gen[\\\\/]",
+    "(Lexer|Parser|Listener|Visitor)\\.js$",
+  ],
   coverageDirectory: "coverage",
   coverageReporters: ["text", "lcov", "html"],
   collectCoverageFrom: [
