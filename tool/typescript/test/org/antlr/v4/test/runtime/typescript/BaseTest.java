@@ -231,7 +231,6 @@ public abstract class BaseTest {
 									 boolean debug)
 	{
 		ST outputFileST = new ST(
-				"import \"mocha\";\n" +
 				"import * as base from \"../../../BaseTest\";\n" +
 				"import { <lexerName> } from \"./<lexerName>\";\n" +
 				"import { <parserName> } from \"./<parserName>\";\n" +
@@ -263,12 +262,11 @@ public abstract class BaseTest {
 		outputFileST.add("expectedOutput", asTemplateString(this.expectedOutput));
 		outputFileST.add("expectedErrors", asTemplateString(this.expectedErrors));
 		outputFileST.add("showDFA", "false");
-		writeFile(tmpdir, "Test.ts", outputFileST.render());
+		writeFile(tmpdir, "Test.test.ts", outputFileST.render());
 	}
 
 	private void writeLexerTestFile(String lexerName, boolean showDFA) {
 		ST outputFileST = new ST(
-				"import \"mocha\";\n" +
 				"import * as base from \"../../../BaseTest\";\n" +
 				"import { <lexerName> } from \"./<lexerName>\";\n" +
 				"\n" +
@@ -293,7 +291,7 @@ public abstract class BaseTest {
 		outputFileST.add("expectedOutput", asTemplateString(this.expectedOutput));
 		outputFileST.add("expectedErrors", asTemplateString(this.expectedErrors));
 		outputFileST.add("showDFA", showDFA ? "true" : "false");
-		writeFile(tmpdir, "Test.ts", outputFileST.render());
+		writeFile(tmpdir, "Test.test.ts", outputFileST.render());
 	}
 
 	public List<String> realElements(List<String> elements) {
