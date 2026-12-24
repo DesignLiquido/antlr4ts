@@ -17,7 +17,6 @@ import * as path from "path";
 /* eslint-disable no-inner-declarations */
 /* eslint-disable @typescript-eslint/no-namespace */
 /* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/interface-name-prefix */
 import * as sourceMapSupport from "source-map-support";
 
 import {
