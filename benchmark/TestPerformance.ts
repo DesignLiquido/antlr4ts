@@ -1280,9 +1280,9 @@ export class TestPerformance {
 						}
 
 						if (!TestPerformance.ENABLE_PARSER_DFA) {
-							parser.interpreter = new NonCachingParserATNSimulator(atn, parser);
+							(parser as Parser).interpreter = new NonCachingParserATNSimulator(atn, parser);
 						} else if (!TestPerformance.REUSE_PARSER_DFA || TestPerformance.COMPUTE_TRANSITION_STATS) {
-							parser.interpreter = new StatisticsParserATNSimulator(atn, parser);
+							(parser as Parser).interpreter = new StatisticsParserATNSimulator(atn, parser);
 						}
 
 						TestPerformance.sharedParsers[thread] = parser;
@@ -1365,11 +1365,11 @@ export class TestPerformance {
 						parser.addErrorListener(DescriptiveErrorListener.INSTANCE);
 						parser.addErrorListener(new SummarizingDiagnosticErrorListener());
 						if (!TestPerformance.ENABLE_PARSER_DFA) {
-							parser.interpreter = new NonCachingParserATNSimulator(parser.atn, parser);
+							(parser as Parser).interpreter = new NonCachingParserATNSimulator(parser.atn, parser);
 						} else if (!TestPerformance.REUSE_PARSER_DFA) {
-							parser.interpreter = new StatisticsParserATNSimulator(TestPerformance.sharedParserATNs[thread]!, parser);
+							(parser as Parser).interpreter = new StatisticsParserATNSimulator(TestPerformance.sharedParserATNs[thread]!, parser);
 						} else if (TestPerformance.COMPUTE_TRANSITION_STATS) {
-							parser.interpreter = new StatisticsParserATNSimulator(parser.atn, parser);
+							(parser as Parser).interpreter = new StatisticsParserATNSimulator(parser.atn, parser);
 						}
 						parser.interpreter.setPredictionMode(TestPerformance.PREDICTION_MODE);
 						parser.interpreter.force_global_context = TestPerformance.FORCE_GLOBAL_CONTEXT;
