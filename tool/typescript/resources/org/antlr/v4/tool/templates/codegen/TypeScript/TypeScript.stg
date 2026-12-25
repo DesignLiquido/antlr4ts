@@ -937,12 +937,12 @@ Lexer(lexer, atn, actionFuncs, sempredFuncs, superClass, isLexer=true) ::= <<
 /* eslint-disable no-useless-escape */
 export class <lexer.name> extends <superClass; null="Lexer"> {
 	<lexer.tokens:{k | public static readonly <k> = <lexer.tokens.(k)>;}; separator="\n">
-	<lexer.channels:{c | public static readonly <c> = <lexer.channels.(c)>;}; separator="\n">
-	<rest(lexer.modes):{m | public static readonly <m> = <i>;}; separator="\n">
+	<lexer.escapedChannels:{c | public static readonly <c> = <lexer.escapedChannels.(c)>;}; separator="\n">
+	<rest(lexer.escapedModeNames):{m | public static readonly <m> = <i>;}; separator="\n">
 
 	// tslint:disable:no-trailing-whitespace
 	public static readonly channelNames: string[] = [
-		"DEFAULT_TOKEN_CHANNEL", "HIDDEN",<if(lexer.channels)> <lexer.channels:{c| "<c>",}; separator=" ", wrap, anchor><endif>
+		"DEFAULT_TOKEN_CHANNEL", "HIDDEN"<if(lexer.channelNames)>, <lexer.channelNames:{c| "<c>",}; separator=" ", wrap, anchor><endif>
 	];
 
 	// tslint:disable:no-trailing-whitespace
