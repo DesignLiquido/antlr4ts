@@ -19,7 +19,7 @@ import {
  *
  *  The payload is either a {@link Token} or a {@link RuleContext} object.
  */
-export interface ParseTree extends SyntaxTree {
+export interface ParseTree extends SyntaxTree, Iterable<ParseTree> {
 	// the following methods narrow the return type; they are not additional methods
 	//  @Override
 	readonly parent: ParseTree | undefined;

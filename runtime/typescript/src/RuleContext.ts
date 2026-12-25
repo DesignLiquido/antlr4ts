@@ -243,4 +243,10 @@ export class RuleContext extends RuleNode {
 		buf += ("]");
 		return buf.toString();
 	}
+
+	public *[Symbol.iterator](): IterableIterator<ParseTree> {
+		for (let i = 0; i < this.childCount; i++) {
+			yield this.getChild(i);
+		}
+	}
 }

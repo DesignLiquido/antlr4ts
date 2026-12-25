@@ -28,6 +28,13 @@ import {
 } from "../internal";
 
 /**
+ * An {@link ATNSimulator} that collects detailed profiling metrics during
+ * parser prediction, including decision invocation counts, SLL-to-LL fallbacks,
+ * ambiguities, context sensitivities, and lookahead depth statistics.
+ *
+ * Enable profiling on a {@link Parser} via `parser.setProfile(true)` and
+ * inspect the collected metrics via `parser.parseInfo`.
+ *
  * @since 4.3
  */
 export class ProfilingATNSimulator extends ParserATNSimulator {

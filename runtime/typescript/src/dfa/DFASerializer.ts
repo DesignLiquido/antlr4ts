@@ -17,7 +17,11 @@ import {
 	VocabularyImpl
 } from "../internal";
 
-/** A DFA walker that knows how to dump them to serialized strings. */
+/**
+ * Serializes a {@link DFA} state machine into a human-readable string
+ * representation for debugging and diagnostics, mapping transition token types
+ * through a {@link Vocabulary} and optional rule names.
+ */
 export class DFASerializer {
 
 	private dfa: DFA;
