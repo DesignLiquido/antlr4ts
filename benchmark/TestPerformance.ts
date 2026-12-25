@@ -1188,16 +1188,22 @@ export class TestPerformance {
 		const parserInstance = new parserCtor(new CommonTokenStream(lexerInstance));
 
 		if (!TestPerformance.REUSE_LEXER_DFA) {
-			const lexerSerializedATN: string = lexerInstance.serializedATN;
+			const lexerSerializedATN = lexerInstance.serializedATN;
+			const lexerData = typeof lexerSerializedATN === "string"
+				? Utils.toCharArray(lexerSerializedATN)
+				: lexerSerializedATN;
 			for (let i = 0; i < TestPerformance.NUMBER_OF_THREADS; i++) {
-				TestPerformance.sharedLexerATNs[i] = new ATNDeserializer().deserialize(Utils.toCharArray(lexerSerializedATN));
+				TestPerformance.sharedLexerATNs[i] = new ATNDeserializer().deserialize(lexerData);
 			}
 		}
 
 		if (TestPerformance.RUN_PARSER && !TestPerformance.REUSE_PARSER_DFA) {
-			const parserSerializedATN: string = parserInstance.serializedATN;
+			const parserSerializedATN = parserInstance.serializedATN;
+			const parserData = typeof parserSerializedATN === "string"
+				? Utils.toCharArray(parserSerializedATN)
+				: parserSerializedATN;
 			for (let i = 0; i < TestPerformance.NUMBER_OF_THREADS; i++) {
-				TestPerformance.sharedParserATNs[i] = new ATNDeserializer().deserialize(Utils.toCharArray(parserSerializedATN));
+				TestPerformance.sharedParserATNs[i] = new ATNDeserializer().deserialize(parserData);
 			}
 		}
 

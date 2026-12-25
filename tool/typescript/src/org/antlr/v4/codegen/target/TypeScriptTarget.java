@@ -4,9 +4,12 @@
  */
 package org.antlr.v4.codegen.target;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 import org.antlr.v4.codegen.CodeGenerator;
 import org.antlr.v4.codegen.Target;
-import org.antlr.v4.codegen.UnicodeEscapes;
 import org.antlr.v4.misc.CharSupport;
 import org.antlr.v4.tool.ErrorType;
 import org.antlr.v4.tool.ast.GrammarAST;
@@ -20,33 +23,12 @@ import org.stringtemplate.v4.misc.STMessage;
 public class TypeScriptTarget extends Target {
 
 	public TypeScriptTarget(CodeGenerator gen) {
-		super(gen, "TypeScript");
-		targetCharValueEscape[0x000B] = "\\v";
+		super(gen);
 	}
 
 	@Override
-	public String encodeIntAsCharEscape(int v) {
-		if (v < Character.MIN_VALUE || v > Character.MAX_VALUE) {
-			throw new IllegalArgumentException(String.format("Cannot encode the specified value: %d", v));
-		}
-
-		if (v >= 0 && v < targetCharValueEscape.length && targetCharValueEscape[v] != null) {
-			return targetCharValueEscape[v];
-		}
-
-		if (v >= 0x20 && v < 127) {
-			return String.valueOf((char)v);
-		}
-
-		if (v < 16) {
-			return String.format("\\x0%X", v & 0xFFFF);
-		} else if (v < 256) {
-			return String.format("\\x%X", v & 0xFF);
-		} else if (v < 4096) {
-			return String.format("\\u0%X", v & 0xFFFF);
-		} else {
-			return String.format("\\u%X", v & 0xFFFF);
-		}
+	protected Set<String> getReservedWords() {
+		return Collections.emptySet();
 	}
 
 	@Override
@@ -165,10 +147,21 @@ public class TypeScriptTarget extends Target {
 
 	@Override
 	protected STGroup loadTemplates() {
-		// override the superclass behavior to put all C# templates in the same folder
+		// override the superclass behavior to put all TypeScript templates in the same folder
 		STGroup result = new STGroupFile(CodeGenerator.TEMPLATE_ROOT+"/TypeScript/"+getLanguage()+STGroup.GROUP_FILE_EXTENSION);
 		result.registerRenderer(Integer.class, new NumberRenderer());
 		result.registerRenderer(String.class, new StringRenderer());
+		Map<String, Object> tsOptions = new HashMap<String, Object>();
+		if (gen != null && gen.g != null) {
+			String baseImportPath = gen.g.getOptionString("baseImportPath");
+			if (baseImportPath != null && !baseImportPath.isEmpty()) {
+				tsOptions.put("baseImportPath", baseImportPath);
+			}
+			if (Boolean.parseBoolean(gen.g.getOptionString("incremental"))) {
+				tsOptions.put("incremental", true);
+			}
+		}
+		result.defineDictionary("tsOptions", tsOptions);
 		result.setListener(new STErrorListener() {
 			@Override
 			public void compileTimeError(STMessage msg) {
@@ -196,11 +189,6 @@ public class TypeScriptTarget extends Target {
 		});
 
 		return result;
-	}
-
-	@Override
-	protected void appendUnicodeEscapedCodePoint(int codePoint, StringBuilder sb) {
-		UnicodeEscapes.appendJavaStyleEscapedCodePoint(codePoint, sb);
 	}
 
 }

@@ -80,7 +80,7 @@ export abstract class Parser extends Recognizer<Token, ParserATNSimulator> {
 	 *
 	 * @see ATNDeserializationOptions.isGenerateRuleBypassTransitions
 	 */
-	private static readonly bypassAltsAtnCache = new Map<string, ATN>();
+	private static readonly bypassAltsAtnCache = new Map<string | readonly number[], ATN>();
 
 	/**
 	 * The error handling strategy for the parser. The default value is a new
@@ -399,7 +399,7 @@ export abstract class Parser extends Recognizer<Token, ParserATNSimulator> {
 	 */
 
 	public getATNWithBypassAlts(): ATN {
-		const serializedAtn: string = this.serializedATN;
+		const serializedAtn: number[] | string = this.serializedATN;
 		if (serializedAtn == null) {
 			throw new Error("The current parser does not support an ATN with bypass alternatives.");
 		}
@@ -408,7 +408,10 @@ export abstract class Parser extends Recognizer<Token, ParserATNSimulator> {
 		if (result == null) {
 			const deserializationOptions: ATNDeserializationOptions = new ATNDeserializationOptions();
 			deserializationOptions.isGenerateRuleBypassTransitions = true;
-			result = new ATNDeserializer(deserializationOptions).deserialize(Utils.toCharArray(serializedAtn));
+			const data = typeof serializedAtn === "string"
+				? Utils.toCharArray(serializedAtn)
+				: serializedAtn;
+			result = new ATNDeserializer(deserializationOptions).deserialize(data);
 			Parser.bypassAltsAtnCache.set(serializedAtn, result);
 		}
 
