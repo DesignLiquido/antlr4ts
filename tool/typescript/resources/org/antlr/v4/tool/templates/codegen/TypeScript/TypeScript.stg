@@ -36,14 +36,11 @@ import {
 	ParserATNSimulator,
 	RecognitionException,
 	RuleContext,
-	RuleVersion, 
 	TerminalNode, 
 	Token, 
 	TokenStream, 
 	Vocabulary, 
-	VocabularyImpl, 
-	join, 
-	toCharArray 
+	VocabularyImpl 
 } from "<basePath()>";
 
 <if(file.genListener)>
@@ -123,7 +120,7 @@ import { ParseTreeVisitor } from "<basePath()>";
  * @param \<Result> The return type of the visit operation. Use `void` for
  * operations with no return type.
  */
-export interface <file.grammarName>Visitor\<Result> extends ParseTreeVisitor\<Result> {
+export interface <file.grammarName>Visitor\<Result = any> extends ParseTreeVisitor\<Result> {
 	<file.visitorNames:{lname |
 /**
 <if(file.visitorLabelRuleNames.(lname))>
@@ -715,7 +712,7 @@ SetAttr(s,rhsChunks) ::= "<ctx(s)>.<s.name> = <rhsChunks>;"
 TokenLabelType() ::= "<file.TokenLabelType; null={Token}>"
 InputSymbolType() ::= "<file.InputSymbolType; null={Token}>"
 
-TokenPropertyRef_text(t) ::= "(<ctx(t)>._<t.label> != null ? <ctx(t)>._<t.label>.text : undefined)"
+TokenPropertyRef_text(t) ::= "(<ctx(t)>._<t.label>?.text ?? \"\")"
 TokenPropertyRef_type(t) ::= "(<ctx(t)>._<t.label> != null ? <ctx(t)>._<t.label>.type : 0)"
 TokenPropertyRef_line(t) ::= "(<ctx(t)>._<t.label> != null ? <ctx(t)>._<t.label>.line : 0)"
 TokenPropertyRef_pos(t) ::= "(<ctx(t)>._<t.label> != null ? <ctx(t)>._<t.label>.charPositionInLine : 0)"
@@ -919,8 +916,6 @@ import {
 	RuleContext,
 	Vocabulary,
 	VocabularyImpl,
-	join,
-	toCharArray,
 } from "<basePath()>";
 
 <if(lexer.superClass)>
