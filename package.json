@@ -1,5 +1,5 @@
 {
-  "name": "@designliquido/antlr4ts",
+  "name": "@designliquido/antlr4ts-monorepo",
   "version": "0.5.0",
   "description": "ANTLR 4 runtime for Typescript",
   "private": true,
