@@ -9,7 +9,7 @@ const path = require('path');
 const process = require('process');
 
 const cmd = 'java';
-const value = ['-jar', path.join(__dirname, 'target/antlr4-typescript-4.10.1-SNAPSHOT-complete.jar')]
+const value = ['-jar', path.join(__dirname, 'target/antlr4-typescript-4.13.2-SNAPSHOT-complete.jar')]
 	.concat(process.argv.slice(2));
 const opt = { stdio: "inherit" };
 
