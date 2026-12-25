@@ -6,7 +6,7 @@
 // ConvertTo-TS run at 2016-10-04T11:26:52.4399193-07:00
 
 import * as Utils from "./internal";
-import * as assert from "assert";
+import { assert } from "./misc/Assert";
 
 import {
 	ANTLRErrorListener,

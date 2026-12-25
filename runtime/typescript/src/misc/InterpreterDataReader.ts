@@ -3,9 +3,6 @@
  * Licensed under the BSD-3-Clause license. See LICENSE file in the project root for license information.
  */
 
-import * as fs from "fs";
-import * as util from "util";
-
 import {
 	ATN,
 	ATNDeserializer,
@@ -70,6 +67,8 @@ export namespace InterpreterDataReader {
 		const result: InterpreterDataReader.InterpreterData = new InterpreterDataReader.InterpreterData();
 		result.ruleNames = [];
 
+		// eslint-disable-next-line @typescript-eslint/no-var-requires
+		const fs = require("fs") as typeof import("fs");
 		const input: Buffer = fs.readFileSync(fileName);
 		const lines = splitToLines(input);
 

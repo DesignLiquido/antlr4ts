@@ -4,7 +4,7 @@
  */
 
 import * as Character from "./internal";
-import * as assert from "assert";
+import { assert } from "./misc/Assert";
 
 /**
  * Wrapper for `Uint8Array` / `Uint16Array` / `Int32Array`.

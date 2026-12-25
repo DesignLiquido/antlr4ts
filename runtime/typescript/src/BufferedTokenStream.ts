@@ -5,7 +5,7 @@
 
 // ConvertTo-TS run at 2016-10-04T11:26:49.6074365-07:00
 
-import * as assert from "assert";
+import { assert } from "./misc/Assert";
 
 import {
 	CommonToken,

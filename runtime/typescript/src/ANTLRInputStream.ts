@@ -5,7 +5,7 @@
 // ConvertTo-TS run at 2016-10-04T11:26:49.0828748-07:00
 
 import * as Arrays from "./internal";
-import * as assert from "assert";
+import { assert } from "./misc/Assert";
 
 import {
 	CharStream,
