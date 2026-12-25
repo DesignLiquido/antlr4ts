@@ -4,7 +4,6 @@
  */
 
 import * as assert from "assert";
-import * as util from "util";
 
 import { MurmurHash } from "../internal";
 
@@ -832,7 +831,7 @@ export class BitSet implements Iterable<number>{
 	}
 
 	// Overrides formatting for nodejs assert etc.
-	public [(util.inspect as any).custom](): string {
+	public [Symbol.for("nodejs.util.inspect.custom")](): string {
 		return "BitSet " + this.toString();
 	}
 }

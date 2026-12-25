@@ -52,6 +52,9 @@ import { <file.grammarName>Listener } from "./<file.grammarName>Listener";
 <if(file.genVisitor)>
 import { <file.grammarName>Visitor } from "./<file.grammarName>Visitor";
 <endif>
+<if(parser.superClass)>
+import { <parser.superClass> } from "./<parser.superClass>";
+<endif>
 
 <namedActions.beforeParser>
 
@@ -177,6 +180,13 @@ export <if(parser.abstractRecognizer)>abstract <endif>class <parser.name> extend
 	protected createFailedPredicateException(predicate?: string, message?: string): FailedPredicateException {
 		return new FailedPredicateException(this, predicate, message);
 	}
+<if(file.genListener)>
+
+	// @Override
+	public addParseListener(listener: <file.grammarName>Listener): this {
+		return super.addParseListener(listener);
+	}
+<endif>
 
 	<namedActions.members>
 	<parser:(ctor)()>
@@ -923,6 +933,9 @@ import {
 	toCharArray,
 } from "<basePath()>";
 
+<if(lexer.superClass)>
+import { <lexer.superClass> } from "./<lexer.superClass>";
+<endif>
 <namedActions.beforeLexer>
 
 <lexer>

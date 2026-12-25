@@ -30,6 +30,10 @@ describe("BitSet Tests", () => {
 		it(".toString()", () => {
 			assert.strictEqual(empty.toString(), "{}");
 		});
+		it("util.inspect.custom symbol", () => {
+			const inspectSymbol = Symbol.for("nodejs.util.inspect.custom");
+			assert.strictEqual((empty as unknown as Record<symbol, () => string>)[inspectSymbol](), "BitSet {}");
+		});
 
 		it("no set bits", () => {
 			assert.strictEqual(empty.nextSetBit(0), -1);
