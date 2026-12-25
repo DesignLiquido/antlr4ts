@@ -5,7 +5,7 @@
 
 // ConvertTo-TS run at 2016-10-04T11:27:15.0984506-07:00
 
-import { } from "antlr4ts";
+import { } from "@designliquido/antlr4ts";
 
 import * as assert from "assert";
 
@@ -23,7 +23,7 @@ import {
 	Parser,
 	Token,
 	TokenStream
-} from "antlr4ts";
+} from "@designliquido/antlr4ts";
 
 import { ParseTreeMatcherX1Lexer } from "./gen/matcher/ParseTreeMatcherX1Lexer";
 import { ParseTreeMatcherX1Parser } from "./gen/matcher/ParseTreeMatcherX1Parser";

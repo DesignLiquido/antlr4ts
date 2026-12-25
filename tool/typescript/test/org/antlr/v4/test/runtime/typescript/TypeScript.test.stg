@@ -227,19 +227,19 @@ ImportListener(X) ::= ""
 
 ImportVisitor(grammarName) ::= <<
 @parser::header {
-import { AbstractParseTreeVisitor, ErrorNode, RuleNode } from "antlr4ts";
+import { AbstractParseTreeVisitor, ErrorNode, RuleNode } from "@designliquido/antlr4ts";
 }
 >>
 
 ImportPredictionMode() ::= <<
 @beforeParser {
-import { PredictionMode } from "antlr4ts";
+import { PredictionMode } from "@designliquido/antlr4ts";
 }
 >>
 
 ImportBailErrorStrategy() ::= <<
 @beforeParser {
-import { BailErrorStrategy } from "antlr4ts";
+import { BailErrorStrategy } from "@designliquido/antlr4ts";
 }
 >>
 
@@ -334,7 +334,7 @@ private static isIdentifierChar(c: string): boolean {
 }
 
 @beforeLexer {
-import { Token } from "antlr4ts";
+import { Token } from "@designliquido/antlr4ts";
 }
 
 @afterLexer {
@@ -356,7 +356,7 @@ export class PositionAdjustingLexerATNSimulator extends LexerATNSimulator {
 
 BasicListener(X) ::= <<
 @parser::beforeParser {
-import { ParseTreeWalker } from "antlr4ts";
+import { ParseTreeWalker } from "@designliquido/antlr4ts";
 }
 
 @parser::afterParser {
@@ -374,7 +374,7 @@ ParseTreeWalker.DEFAULT.walk\<TListener>(new LeafListener(), <s>);
 
 TreeNodeWithAltNumField(X) ::= <<
 @parser::beforeParser {
-import { ParserRuleContext as PRC } from "antlr4ts";
+import { ParserRuleContext as PRC } from "@designliquido/antlr4ts";
 
 export class MyRuleNode extends PRC {
 	private altNum: number;
@@ -390,7 +390,7 @@ export class MyRuleNode extends PRC {
 
 TokenGetterListener(X) ::= <<
 @parser::beforeParser {
-import { ParseTreeWalker } from "antlr4ts";
+import { ParseTreeWalker } from "@designliquido/antlr4ts";
 }
 
 @parser::afterParser {
@@ -409,7 +409,7 @@ export class LeafListener implements TListener {
 
 RuleGetterListener(X) ::= <<
 @parser::beforeParser {
-import { ParseTreeWalker } from "antlr4ts";
+import { ParseTreeWalker } from "@designliquido/antlr4ts";
 }
 
 @parser::afterParser {
@@ -428,7 +428,7 @@ export class LeafListener implements TListener {
 
 LRListener(X) ::= <<
 @parser::beforeParser {
-import { ParseTreeWalker } from "antlr4ts";
+import { ParseTreeWalker } from "@designliquido/antlr4ts";
 }
 
 @parser::afterParser {
@@ -447,7 +447,7 @@ export class LeafListener implements TListener {
 
 LRWithLabelsListener(X) ::= <<
 @parser::beforeParser {
-import { ParseTreeWalker } from "antlr4ts";
+import { ParseTreeWalker } from "@designliquido/antlr4ts";
 }
 
 @parser::afterParser {

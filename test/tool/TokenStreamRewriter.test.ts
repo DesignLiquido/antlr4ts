@@ -21,7 +21,7 @@ import {
 	Lexer,
 	LexerInterpreter,
 	TokenStreamRewriter
-} from "antlr4ts";
+} from "@designliquido/antlr4ts";
 
 import { RewriterLexer1 } from "./gen/rewriter/RewriterLexer1";
 import { RewriterLexer2 } from "./gen/rewriter/RewriterLexer2";

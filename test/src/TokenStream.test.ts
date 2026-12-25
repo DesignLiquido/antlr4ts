@@ -5,7 +5,7 @@
 
 import * as assert from "assert";
 
-import { BufferedTokenStream, CharStreams, Token, XPathLexer } from "antlr4ts";
+import { BufferedTokenStream, CharStreams, Token, XPathLexer } from "@designliquido/antlr4ts";
 
 /**
  * This class contains tests for specific API functionality in `TokenStream` and derived types.

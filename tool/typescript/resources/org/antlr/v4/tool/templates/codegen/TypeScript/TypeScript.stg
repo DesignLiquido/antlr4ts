@@ -997,7 +997,7 @@ basePath() ::= <%
 <if(tsOptions.baseImportPath)>
 <tsOptions.baseImportPath>
 <else>
-antlr4ts
+@designliquido/antlr4ts
 <endif>
 %>
 
