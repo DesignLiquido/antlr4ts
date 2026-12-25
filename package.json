@@ -16,18 +16,18 @@
     "test": "run-s tsc jest",
     "jest": "jest",
     "cover": "jest --coverage",
-    "typedoc": "typedoc --ignoreCompilerErrors --out doc src --name antlr4ts",
+    "typedoc": "typedoc --ignoreCompilerErrors --out doc runtime/typescript/src --name antlr4ts",
     "prepack": "npm run pack-tool && npm run pack-runtime",
-    "pack-tool": "npm pack ./tool",
-    "copy-runtime-extras": "cpx README.md target/src && cpx LICENSE target/src",
-    "pack-runtime": "npm run copy-runtime-extras && npm pack ./target/src",
+    "pack-tool": "npm pack ./tool/typescript",
+    "copy-runtime-extras": "node -e \"const fs=require('fs'); fs.copyFileSync('README.md','runtime/typescript/README.md'); fs.copyFileSync('LICENSE','runtime/typescript/LICENSE');\"",
+    "pack-runtime": "npm run copy-runtime-extras && npm pack ./runtime/typescript",
     "benchmark": "cd benchmark & npm run benchmark",
     "profile": "cd benchmark & npm run profile"
   },
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tunnelvisionlabs/antlr4ts.git"
+    "url": "git+https://github.com/DesignLiquido/antlr4ts.git"
   },
   "keywords": [
     "ANTLR4",
@@ -36,9 +36,9 @@
   "author": "Terence Parr, Sam Harwell, and Burt Harris",
   "license": "BSD-3-Clause",
   "bugs": {
-    "url": "https://github.com/tunnelvisionlabs/antlr4ts/issues"
+    "url": "https://github.com/DesignLiquido/antlr4ts/issues"
   },
-  "homepage": "https://github.com/tunnelvisionlabs/antlr4ts#readme",
+  "homepage": "https://github.com/DesignLiquido/antlr4ts#readme",
   "devDependencies": {
     "@types/jest": "^29.5.14",
     "@types/source-map-support": "^0.5.1",

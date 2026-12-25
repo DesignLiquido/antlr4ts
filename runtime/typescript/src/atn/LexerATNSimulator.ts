@@ -5,7 +5,7 @@
 
 // ConvertTo-TS run at 2016-10-04T11:26:29.1083066-07:00
 
-import * as assert from "assert";
+import { assert } from "../misc/Assert";
 
 import {
 	ATN,

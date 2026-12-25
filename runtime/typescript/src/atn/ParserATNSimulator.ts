@@ -6,7 +6,7 @@
 // ConvertTo-TS run at 2016-10-04T11:26:31.1989835-07:00
 
 import * as Arrays from "../internal";
-import * as assert from "assert";
+import { assert } from "../misc/Assert";
 
 import {
 	ATN,

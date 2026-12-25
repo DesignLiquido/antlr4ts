@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tunnelvisionlabs/antlr4ts.git"
+    "url": "git+https://github.com/DesignLiquido/antlr4ts.git"
   },
   "keywords": [
     "ANTLR4",
@@ -29,9 +29,9 @@
   "author": "Terence Parr, Sam Harwell, and Burt Harris",
   "license": "BSD-3-Clause",
   "bugs": {
-    "url": "https://github.com/tunnelvisionlabs/antlr4ts/issues"
+    "url": "https://github.com/DesignLiquido/antlr4ts/issues"
   },
-  "homepage": "https://github.com/tunnelvisionlabs/antlr4ts/tool#readme",
+  "homepage": "https://github.com/DesignLiquido/antlr4ts/tool#readme",
   "dependencies": {
     "@types/node": "^13.13.0",
     "source-map-support": "^0.5.16"
