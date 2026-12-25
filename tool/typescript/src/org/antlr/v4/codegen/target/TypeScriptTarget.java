@@ -4,8 +4,10 @@
  */
 package org.antlr.v4.codegen.target;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import org.antlr.v4.codegen.CodeGenerator;
@@ -22,13 +24,19 @@ import org.stringtemplate.v4.misc.STMessage;
 
 public class TypeScriptTarget extends Target {
 
+	private static final Set<String> RESERVED_WORDS = Collections.unmodifiableSet(new HashSet<String>(Arrays.asList(
+		"text", "start", "stop", "parent", "children", "depth", "ruleIndex",
+		"payload", "childCount", "sourceInterval", "invokingState", "exception",
+		"ruleContext", "copyFrom", "enterRule", "exitRule", "accept"
+	)));
+
 	public TypeScriptTarget(CodeGenerator gen) {
 		super(gen);
 	}
 
 	@Override
 	protected Set<String> getReservedWords() {
-		return Collections.emptySet();
+		return RESERVED_WORDS;
 	}
 
 	@Override
