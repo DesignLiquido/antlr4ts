@@ -310,12 +310,13 @@ export abstract class Parser extends Recognizer<Token, ParserATNSimulator> {
 	 *
 	 * @throws {@link TypeError} if `listener` is `undefined`
 	 */
-	public addParseListener(listener: ParseTreeListener): void {
+	public addParseListener(listener: ParseTreeListener): this {
 		if (listener == null) {
 			throw new TypeError("listener cannot be null");
 		}
 
 		this._parseListeners.push(listener);
+		return this;
 	}
 
 	/**
