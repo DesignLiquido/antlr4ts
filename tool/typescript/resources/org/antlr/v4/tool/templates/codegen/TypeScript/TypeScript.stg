@@ -707,7 +707,7 @@ QRetValueRef(a) ::= "<ctx(a)>._<a.dict>.<a.name>"
 TokenRef(t) ::= "<ctx(t)>._<t.name>"
 LabelRef(t) ::= "<ctx(t)>._<t.name>"
 ListLabelRef(t) ::= "<ctx(t)>._<ListLabelName(t.name)>"
-SetAttr(s,rhsChunks) ::= "<ctx(s)>.<s.name> = <rhsChunks>;"
+SetAttr(s,rhsChunks) ::= "<ctx(s)>.<s.escapedName> = <rhsChunks>;"
 
 TokenLabelType() ::= "<file.TokenLabelType; null={Token}>"
 InputSymbolType() ::= "<file.InputSymbolType; null={Token}>"
@@ -745,12 +745,12 @@ RuleContextDecl(r) ::= "_<r.name>!: <r.ctxName>"
 RuleContextListDecl(rdecl) ::= "_<rdecl.name>: <rdecl.ctxName>[] = []"
 
 ContextTokenGetterDecl(t)      ::=
-	"public <t.name>(): TerminalNode<if(t.optional)> | undefined<endif> { return this.<if(t.optional)>tryG<else>g<endif>etToken(<parser.name>.<t.name>, 0); }"
+	"public <t.escapedName>(): TerminalNode<if(t.optional)> | undefined<endif> { return this.<if(t.optional)>tryG<else>g<endif>etToken(<parser.name>.<t.name>, 0); }"
 ContextTokenListGetterDecl(t)  ::=
-    "public <t.name>(): TerminalNode[];"
+    "public <t.escapedName>(): TerminalNode[];"
 ContextTokenListIndexedGetterDecl(t)  ::= <<
-public <t.name>(i: number): TerminalNode;
-public <t.name>(i?: number): TerminalNode | TerminalNode[] {
+public <t.escapedName>(i: number): TerminalNode;
+public <t.escapedName>(i?: number): TerminalNode | TerminalNode[] {
 	if (i === undefined) {
 		return this.getTokens(<parser.name>.<t.name>);
 	} else {
@@ -759,16 +759,16 @@ public <t.name>(i?: number): TerminalNode | TerminalNode[] {
 }
 >>
 ContextRuleGetterDecl(r)       ::= <<
-public <r.name>(): <r.ctxName><if(r.optional)> | undefined<endif> {
+public <r.escapedName>(): <r.ctxName><if(r.optional)> | undefined<endif> {
 	return this.<if(r.optional)>tryG<else>g<endif>etRuleContext(0, <r.ctxName>);
 }
 >>
 ContextRuleListGetterDecl(r)   ::= <<
-public <r.name>(): <r.ctxName>[];
+public <r.escapedName>(): <r.ctxName>[];
 >>
 ContextRuleListIndexedGetterDecl(r)   ::= <<
-public <r.name>(i: number): <r.ctxName>;
-public <r.name>(i?: number): <r.ctxName> | <r.ctxName>[] {
+public <r.escapedName>(i: number): <r.ctxName>;
+public <r.escapedName>(i?: number): <r.ctxName> | <r.ctxName>[] {
 	if (i === undefined) {
 		return this.getRuleContexts(<r.ctxName>);
 	} else {
@@ -848,7 +848,7 @@ public override accept\<Result>(visitor: <parser.grammarName>Visitor\<Result>): 
 }
 >>
 
-AttributeDecl(d) ::= "<d.name>: <d.type><if(d.initValue)> = <d.initValue><endif>"
+AttributeDecl(d) ::= "<d.escapedName>: <d.type><if(d.initValue)> = <d.initValue><endif>"
 
 /** If we don't know location of label def x, use this template */
 labelref(x) ::= "<if(!x.isLocal)><typedContext(x.ctx)>.<endif>_<x.name>"
