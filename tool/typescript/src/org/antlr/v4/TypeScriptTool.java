@@ -40,6 +40,7 @@ public class TypeScriptTool extends Tool {
 		}
 
 		grammarOptions.put("language", "TypeScript");
+		exact_output_dir = true;
 	}
 
 	public static void main(String[] args) {
