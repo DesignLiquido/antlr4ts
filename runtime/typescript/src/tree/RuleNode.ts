@@ -29,6 +29,8 @@ export abstract class RuleNode implements ParseTree {
 
 	public abstract toStringTree(parser?: Parser | undefined): string;
 
+	public abstract [Symbol.iterator](): IterableIterator<ParseTree>;
+
 	public abstract readonly sourceInterval: Interval;
 
 	public abstract readonly payload: any;

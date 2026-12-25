@@ -38,8 +38,11 @@ export class ANTLRInputStream implements CharStream {
 	/** What is name or source of this char stream? */
 	public name?: string;
 
-	/** Copy data in string to a local char array */
+	/** Copy data in string to a local char array, stripping a leading UTF-8 BOM if present */
 	constructor(input: string) {
+		if (input.length > 0 && input.charCodeAt(0) === 0xFEFF) {
+			input = input.slice(1);
+		}
 		this.data = input;
 		this.n = input.length;
 	}

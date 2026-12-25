@@ -67,6 +67,16 @@ export interface Token {
 	 * Gets the {@link CharStream} from which this token was derived.
 	 */
 	readonly inputStream: CharStream | undefined;
+
+	/**
+	 * Java-compatibility helper returning the token text.
+	 */
+	getText?(): string | undefined;
+
+	/**
+	 * Java-compatibility helper returning the token type.
+	 */
+	getType?(): number;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace

@@ -128,6 +128,14 @@ export class CommonToken implements WritableToken {
 		this._type = type;
 	}
 
+	public getType(): number {
+		return this.type;
+	}
+
+	public getText(): string | undefined {
+		return this.text;
+	}
+
 	// @Override
 	get line(): number {
 		return this._line;

@@ -81,4 +81,8 @@ export class TerminalNode implements ParseTree {
 
 		return this._symbol.text || "";
 	}
+
+	public *[Symbol.iterator](): IterableIterator<ParseTree> {
+		// Terminal nodes have no children
+	}
 }

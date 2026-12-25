@@ -98,6 +98,14 @@ export class RuleTagToken implements Token {
 		return "<" + this._ruleName + ">";
 	}
 
+	public getText(): string {
+		return this.text;
+	}
+
+	public getType(): number {
+		return this.type;
+	}
+
 	/**
 	 * {@inheritDoc}
 	 *
