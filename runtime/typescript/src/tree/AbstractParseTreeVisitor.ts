@@ -13,7 +13,7 @@ import {
 	TerminalNode
 } from "../internal";
 
-export abstract class AbstractParseTreeVisitor<Result> implements ParseTreeVisitor<Result> {
+export abstract class AbstractParseTreeVisitor<Result = any> implements ParseTreeVisitor<Result> {
 	/**
 	 * {@inheritDoc}
 	 *

@@ -21,7 +21,7 @@ import {
  * @param <Result> The return type of the visit operation. Use {@link Void} for
  * operations with no return type.
  */
-export interface ParseTreeVisitor<Result> {
+export interface ParseTreeVisitor<Result = any> {
 
 	/**
 	 * Visit a parse tree, and return a user-defined result of the operation.
