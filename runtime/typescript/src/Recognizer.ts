@@ -112,7 +112,7 @@ export abstract class Recognizer<TSymbol, ATNInterpreter extends ATNSimulator> {
 	 * created the interpreter from it.
 	 */
 
-	get serializedATN(): string {
+	get serializedATN(): number[] | string {
 		throw new Error("there is no serialized ATN");
 	}
 

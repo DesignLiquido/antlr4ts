@@ -170,7 +170,226 @@ export class ATNDeserializer {
 		}
 	}
 
-	public deserialize(data: Uint16Array): ATN {
+	public deserialize(data: number[] | Uint16Array): ATN {
+		if (data instanceof Uint16Array) {
+			return this.deserializeV3(data);
+		}
+		return this.deserializeV4(data);
+	}
+
+	private deserializeV4(data: number[]): ATN {
+		let p = 0;
+		const version = data[p++];
+		if (version !== 4) {
+			throw new Error(`Could not deserialize ATN with version ${version} (expected 4).`);
+		}
+
+		const grammarType: ATNType = data[p++];
+		const maxTokenType: number = data[p++];
+		const atn: ATN = new ATN(grammarType, maxTokenType);
+
+		//
+		// STATES
+		//
+		const loopBackStateNumbers: [LoopEndState, number][] = [];
+		const endStateNumbers: [BlockStartState, number][] = [];
+		const nstates: number = data[p++];
+		for (let i = 0; i < nstates; i++) {
+			const stype: ATNStateType = data[p++];
+			if (stype === ATNStateType.INVALID_TYPE) {
+				atn.addState(new InvalidState());
+				continue;
+			}
+
+			const ruleIndex: number = data[p++];
+			const s: ATNState = this.stateFactory(stype, ruleIndex);
+			if (stype === ATNStateType.LOOP_END) {
+				const loopBackStateNumber: number = data[p++];
+				loopBackStateNumbers.push([s as LoopEndState, loopBackStateNumber]);
+			} else if (s instanceof BlockStartState) {
+				const endStateNumber: number = data[p++];
+				endStateNumbers.push([s, endStateNumber]);
+			}
+			atn.addState(s);
+		}
+
+		for (const pair of loopBackStateNumbers) {
+			pair[0].loopBackState = atn.states[pair[1]];
+		}
+
+		for (const pair of endStateNumbers) {
+			pair[0].endState = atn.states[pair[1]] as BlockEndState;
+		}
+
+		const numNonGreedyStates: number = data[p++];
+		for (let i = 0; i < numNonGreedyStates; i++) {
+			const stateNumber: number = data[p++];
+			(atn.states[stateNumber] as DecisionState).nonGreedy = true;
+		}
+
+		const numPrecedenceStates: number = data[p++];
+		for (let i = 0; i < numPrecedenceStates; i++) {
+			const stateNumber: number = data[p++];
+			(atn.states[stateNumber] as RuleStartState).isPrecedenceRule = true;
+		}
+
+		//
+		// RULES
+		//
+		const nrules: number = data[p++];
+		if (atn.grammarType === ATNType.LEXER) {
+			atn.ruleToTokenType = new Int32Array(nrules);
+		}
+
+		atn.ruleToStartState = new Array<RuleStartState>(nrules);
+		for (let i = 0; i < nrules; i++) {
+			const s: number = data[p++];
+			const startState: RuleStartState = atn.states[s] as RuleStartState;
+			atn.ruleToStartState[i] = startState;
+			if (atn.grammarType === ATNType.LEXER) {
+				const tokenType: number = data[p++];
+				atn.ruleToTokenType[i] = tokenType;
+			}
+		}
+
+		atn.ruleToStopState = new Array<RuleStopState>(nrules);
+		for (const state of atn.states) {
+			if (!(state instanceof RuleStopState)) {
+				continue;
+			}
+
+			atn.ruleToStopState[state.ruleIndex] = state;
+			atn.ruleToStartState[state.ruleIndex].stopState = state;
+		}
+
+		//
+		// MODES
+		//
+		const nmodes: number = data[p++];
+		for (let i = 0; i < nmodes; i++) {
+			const s: number = data[p++];
+			atn.modeToStartState.push(atn.states[s] as TokensStartState);
+		}
+
+		atn.modeToDFA = new Array<DFA>(nmodes);
+		for (let i = 0; i < nmodes; i++) {
+			atn.modeToDFA[i] = new DFA(atn.modeToStartState[i]);
+		}
+
+		//
+		// SETS
+		//
+		const sets: IntervalSet[] = [];
+		const nsets: number = data[p++];
+		for (let i = 0; i < nsets; i++) {
+			const nintervals: number = data[p++];
+			const set: IntervalSet = new IntervalSet();
+			sets.push(set);
+
+			const containsEof: boolean = data[p++] !== 0;
+			if (containsEof) {
+				set.add(-1);
+			}
+
+			for (let j = 0; j < nintervals; j++) {
+				const a: number = data[p++];
+				const b: number = data[p++];
+				set.add(a, b);
+			}
+		}
+
+		//
+		// EDGES
+		//
+		const nedges: number = data[p++];
+		for (let i = 0; i < nedges; i++) {
+			const src: number = data[p];
+			const trg: number = data[p + 1];
+			const ttype: number = data[p + 2];
+			const arg1: number = data[p + 3];
+			const arg2: number = data[p + 4];
+			const arg3: number = data[p + 5];
+			const trans: Transition = this.edgeFactory(atn, ttype, src, trg, arg1, arg2, arg3, sets);
+			atn.states[src].addTransition(trans);
+			p += 6;
+		}
+
+		for (const state of atn.states) {
+			for (let i = 0; i < state.numberOfTransitions; i++) {
+				const t: Transition = state.transition(i);
+				if (!(t instanceof RuleTransition)) {
+					continue;
+				}
+
+				const ruleTransition: RuleTransition = t;
+				let outermostPrecedenceReturn = -1;
+				if (atn.ruleToStartState[ruleTransition.target.ruleIndex].isPrecedenceRule) {
+					if (ruleTransition.precedence === 0) {
+						outermostPrecedenceReturn = ruleTransition.target.ruleIndex;
+					}
+				}
+
+				const returnTransition = new EpsilonTransition(ruleTransition.followState, outermostPrecedenceReturn);
+				atn.ruleToStopState[ruleTransition.target.ruleIndex].addTransition(returnTransition);
+			}
+		}
+
+		for (const state of atn.states) {
+			if (state instanceof BlockStartState) {
+				if (state.endState === undefined) {
+					throw new Error("IllegalStateException");
+				}
+				if (state.endState.startState !== undefined) {
+					throw new Error("IllegalStateException");
+				}
+				state.endState.startState = state;
+			}
+
+			if (state instanceof PlusLoopbackState) {
+				for (let i = 0; i < state.numberOfTransitions; i++) {
+					const target: ATNState = state.transition(i).target;
+					if (target instanceof PlusBlockStartState) {
+						target.loopBackState = state;
+					}
+				}
+			} else if (state instanceof StarLoopbackState) {
+				for (let i = 0; i < state.numberOfTransitions; i++) {
+					const target: ATNState = state.transition(i).target;
+					if (target instanceof StarLoopEntryState) {
+						target.loopBackState = state;
+					}
+				}
+			}
+		}
+
+		//
+		// DECISIONS
+		//
+		const ndecisions: number = data[p++];
+		for (let i = 1; i <= ndecisions; i++) {
+			const s: number = data[p++];
+			const decState: DecisionState = atn.states[s] as DecisionState;
+			atn.decisionToState.push(decState);
+			decState.decision = i - 1;
+		}
+
+		//
+		// LEXER ACTIONS
+		//
+		if (atn.grammarType === ATNType.LEXER) {
+			atn.lexerActions = new Array<LexerAction>(data[p++]);
+			for (let i = 0; i < atn.lexerActions.length; i++) {
+				const actionType: LexerActionType = data[p++];
+				const data1: number = data[p++];
+				const data2: number = data[p++];
+				atn.lexerActions[i] = this.lexerActionFactory(actionType, data1, data2);
+			}
+		}
+
+		return this.finalizeATN(atn, ndecisions);
+	}
+
+	private deserializeV3(data: Uint16Array): ATN {
 		data = data.slice(0);
 
 		// Each Uint16 value in data is shifted by +2 at the entry to this method. This is an encoding optimization
@@ -492,6 +711,10 @@ export class ATNDeserializer {
 			}
 		}
 
+		return this.finalizeATN(atn, ndecisions);
+	}
+
+	private finalizeATN(atn: ATN, ndecisions: number): ATN {
 		this.markPrecedenceDecisions(atn);
 
 		atn.decisionToDFA = new Array<DFA>(ndecisions);
