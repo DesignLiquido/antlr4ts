@@ -3,14 +3,24 @@
   "version": "0.5.0-dev",
   "description": "ANTLR 4 runtime for JavaScript written in Typescript",
   "main": "dist/index.js",
+  "module": "dist-esm/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist-esm/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
     "dist/**/*",
-    "src/**/*."
+    "dist-esm/**/*",
+    "src/**/*"
   ],
   "scripts": {
     "prepare": "run-s antlr build",
-    "build": "tsc --build --verbose",
+    "build": "tsc --build --verbose && tsc -p tsconfig.esm.json",
     "antlr": "cd src/tree/xpath && antlr4ts XPathLexer.g4 -DbaseImportPath=../../internal",
     "lint": "eslint --ext .ts src"
   },
