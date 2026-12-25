@@ -18,7 +18,7 @@ import {
 	TerminalNode,
 	TokenStream,
 	XPath
-} from "antlr4ts";
+} from "@designliquido/antlr4ts";
 
 import { TestXPathLexer } from "./gen/xpath/TestXPathLexer";
 import { TestXPathParser } from "./gen/xpath/TestXPathParser";

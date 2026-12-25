@@ -7,7 +7,7 @@
 
 import * as assert from "assert";
 
-import { CharStream, IntegerList, Interval } from "antlr4ts";
+import { CharStream, IntegerList, Interval } from "@designliquido/antlr4ts";
 
 const BACKSLASH = "\\".charCodeAt(0);
 const LOWER_U = "u".charCodeAt(0);

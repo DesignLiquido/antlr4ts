@@ -5,7 +5,7 @@
 
 import * as assert from "assert";
 
-import { BitSet } from "antlr4ts";
+import { BitSet } from "@designliquido/antlr4ts";
 
 describe("BitSet Tests", () => {
 	const empty = new BitSet();

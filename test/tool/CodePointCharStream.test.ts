@@ -5,10 +5,10 @@
 
 import * as assert from "assert";
 
-import { CharStreams } from "antlr4ts";
-import { CodePointCharStream } from "antlr4ts";
-import { IntStream } from "antlr4ts";
-import { Interval } from "antlr4ts";
+import { CharStreams } from "@designliquido/antlr4ts";
+import { CodePointCharStream } from "@designliquido/antlr4ts";
+import { IntStream } from "@designliquido/antlr4ts";
+import { Interval } from "@designliquido/antlr4ts";
 
 describe("TestCodePointCharStream", function () {
 

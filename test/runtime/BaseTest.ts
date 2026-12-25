@@ -18,7 +18,7 @@ import {
 	Parser,
 	ParserRuleContext,
 	RuleNode
-} from "antlr4ts";
+} from "@designliquido/antlr4ts";
 
 import { Console } from "console";
 

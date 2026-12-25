@@ -1,4 +1,4 @@
-# antlr4ts-cli -- TypeScript/JavaScript target code generator for ANTLR 4
+# @designliquido/antlr4ts-cli -- TypeScript/JavaScript target code generator for ANTLR 4
 
 > Copyright 2016 The ANTLR Project. All rights reserved.
 >
@@ -9,11 +9,11 @@ This feature was introduced recently, and may change or be removed in the future
 
 #Installation
 
-`npm install -g antlr4ts-cli`
+`npm install -g @designliquido/antlr4ts-cli`
 
 You may also install a copy of this local to your package using this command:
 
-`npm install --save-dev antlr4ts-cli`
+`npm install --save-dev @designliquido/antlr4ts-cli`
 
 
 This is a NPM wrapper of a ANTLR 4 code generation tool for TypeScript.   The actual tool is written in Java, so you will need

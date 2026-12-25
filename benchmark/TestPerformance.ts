@@ -10,7 +10,7 @@
 
 // ConvertTo-TS run at 2016-10-04T11:27:15.5869363-07:00
 
-import * as Utils from "antlr4ts";
+import * as Utils from "@designliquido/antlr4ts";
 import * as assert from "assert";
 import * as fs from "fs";
 import * as path from "path";
@@ -60,7 +60,7 @@ import {
 	TerminalNode,
 	Token,
 	TokenStream
-} from "antlr4ts";
+} from "@designliquido/antlr4ts";
 
 import { JavaLRLexer } from "./gen/lr/JavaLRLexer";
 import { JavaLRLexer as JavaLRLexerAtn } from "./gen/lr-atn/JavaLRLexer";

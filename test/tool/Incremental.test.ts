@@ -13,7 +13,7 @@ import {
 	IncrementalTokenStream,
 	TokenChangeType,
 	XPath,
-} from "antlr4ts";
+} from "@designliquido/antlr4ts";
 import { TestIncremental1Lexer } from "./gen/incremental/TestIncremental1Lexer";
 import {
 	DigitsContext,

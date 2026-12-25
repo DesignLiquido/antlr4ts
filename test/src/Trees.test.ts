@@ -11,7 +11,7 @@ import {
 	ParserRuleContext,
 	TerminalNode,
 	Trees,
-} from "antlr4ts";
+} from "@designliquido/antlr4ts";
 
 class TestRuleContext extends ParserRuleContext {
 	private readonly _ruleIndex: number;

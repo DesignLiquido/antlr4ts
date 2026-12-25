@@ -5,9 +5,9 @@
 
 import * as assert from "assert";
 
-import { Token } from "antlr4ts";
-import { Vocabulary } from "antlr4ts";
-import { VocabularyImpl } from "antlr4ts";
+import { Token } from "@designliquido/antlr4ts";
+import { Vocabulary } from "@designliquido/antlr4ts";
+import { VocabularyImpl } from "@designliquido/antlr4ts";
 
 /**
  *

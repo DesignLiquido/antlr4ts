@@ -5,7 +5,7 @@
 
 import * as assert from "assert";
 
-import { Array2DHashSet, MurmurHash } from "antlr4ts";
+import { Array2DHashSet, MurmurHash } from "@designliquido/antlr4ts";
 
 class EquatableTest {
 

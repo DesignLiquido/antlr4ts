@@ -5,7 +5,7 @@
 
 import * as assert from "assert";
 
-import { IntegerList } from "antlr4ts";
+import { IntegerList } from "@designliquido/antlr4ts";
 
 describe("TestIntegerList", function () {
 

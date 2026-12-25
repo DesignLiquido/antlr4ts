@@ -7,7 +7,7 @@
 
 import * as assert from "assert";
 
-import { PredictionContext, PredictionContextCache } from "antlr4ts";
+import { PredictionContext, PredictionContextCache } from "@designliquido/antlr4ts";
 
 import assertEquals = assert.strictEqual;
 

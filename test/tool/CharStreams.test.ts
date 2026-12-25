@@ -6,8 +6,8 @@
 import * as assert from "assert";
 
 
-import { CharStream } from "antlr4ts";
-import { CharStreams } from "antlr4ts";
+import { CharStream } from "@designliquido/antlr4ts";
+import { CharStreams } from "@designliquido/antlr4ts";
 
 describe("CharStreams", function () {
 

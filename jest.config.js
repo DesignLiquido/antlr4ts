@@ -1,7 +1,7 @@
 module.exports = {
   testEnvironment: "node",
   moduleNameMapper: {
-    "^antlr4ts$": "<rootDir>/runtime/typescript/dist/index.js",
+    "^@designliquido/antlr4ts$": "<rootDir>/runtime/typescript/dist/index.js",
   },
   testMatch: ["<rootDir>/test/dist/**/*.test.js"],
   testPathIgnorePatterns: ["/node_modules/"],
