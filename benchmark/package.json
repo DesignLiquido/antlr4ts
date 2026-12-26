@@ -15,9 +15,7 @@
     "benchmark": "node dist/TestPerformance.js",
     "benchmark-lexer": "node dist/TimeLexerSpeed.js",
     "profile": "node --cpu-prof dist/TestPerformance.js",
-    "profile-lexer": "node --cpu-prof dist/TimeLexerSpeed.js",
-    "tslint": "tslint -p .",
-    "tslint-fix": "tslint -p . --fix"
+    "profile-lexer": "node --cpu-prof dist/TimeLexerSpeed.js"
   },
   "repository": {
     "type": "git",
