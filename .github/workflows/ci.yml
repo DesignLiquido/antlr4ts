@@ -43,7 +43,14 @@ jobs:
         run: npm run antlr
 
       - name: Build TypeScript
-        run: npm run tsc
+        run: |
+          npm run tsc
+          npm --prefix runtime/typescript run build:esm
+
+      - name: Verify native Node ESM import
+        run: |
+          cd test
+          node --input-type=module -e "import { CharStreams } from '@designliquido/antlr4ts'; if (CharStreams.fromString('ok').toString() !== 'ok') throw new Error('ESM check failed');"
 
       - name: Lint
         run: npm run lint

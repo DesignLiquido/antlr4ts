@@ -44,7 +44,7 @@ jobs:
       - name: Build TypeScript (CJS & ESM)
         run: |
           npm run tsc
-          npx tsc -p runtime/typescript/tsconfig.esm.json
+          npm --prefix runtime/typescript run build:esm
 
       - name: Lint
         run: npm run lint
