@@ -1,6 +1,6 @@
 {
   "name": "@designliquido/antlr4ts-cli",
-  "version": "0.5.0-dev",
+  "version": "1.0.0",
   "preferGlobal": true,
   "description": "ANTLR 4 command line tool for TypeScript",
   "engines": {
