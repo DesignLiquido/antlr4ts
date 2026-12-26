@@ -7,9 +7,14 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist-esm/index.js",
-      "require": "./dist/index.js",
+      "import": {
+        "types": "./dist-esm/index.d.ts",
+        "default": "./dist-esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
       "default": "./dist/index.js"
     }
   },
@@ -20,7 +25,8 @@
   ],
   "scripts": {
     "prepare": "run-s antlr build",
-    "build": "tsc --build --verbose && tsc -p tsconfig.esm.json",
+    "build": "tsc --build --verbose && npm run build:esm",
+    "build:esm": "tsc -p tsconfig.esm.json && node scripts/finalize-esm.js",
     "antlr": "cd src/tree/xpath && antlr4ts XPathLexer.g4 -DbaseImportPath=../../internal",
     "lint": "eslint --ext .ts src"
   },

@@ -44,13 +44,13 @@ import {
 } from "<basePath()>";
 
 <if(file.genListener)>
-import { <file.grammarName>Listener } from "./<file.grammarName>Listener";
+import { <file.grammarName>Listener } from "./<file.grammarName>Listener.js";
 <endif>
 <if(file.genVisitor)>
-import { <file.grammarName>Visitor } from "./<file.grammarName>Visitor";
+import { <file.grammarName>Visitor } from "./<file.grammarName>Visitor.js";
 <endif>
 <if(parser.superClass)>
-import { <parser.superClass> } from "./<parser.superClass>";
+import { <parser.superClass> } from "./<parser.superClass>.js";
 <endif>
 
 <namedActions.beforeParser>
@@ -67,7 +67,7 @@ ListenerFile(file, header, namedActions) ::= <<
 
 import { ParseTreeListener } from "<basePath()>";
 
-<file.listenerNames:{lname | import { <lname; format="cap">Context \} from "./<file.parserName>";}; separator="\n">
+<file.listenerNames:{lname | import { <lname; format="cap">Context \} from "./<file.parserName>.js";}; separator="\n">
 
 <namedActions.beforeListener>
 
@@ -109,7 +109,7 @@ VisitorFile(file, header, namedActions) ::= <<
 
 import { ParseTreeVisitor } from "<basePath()>";
 
-<file.visitorNames:{lname | import { <lname; format="cap">Context \} from "./<file.parserName>";}; separator="\n">
+<file.visitorNames:{lname | import { <lname; format="cap">Context \} from "./<file.parserName>.js";}; separator="\n">
 
 <namedActions.beforeVisitor>
 
@@ -919,7 +919,7 @@ import {
 } from "<basePath()>";
 
 <if(lexer.superClass)>
-import { <lexer.superClass> } from "./<lexer.superClass>";
+import { <lexer.superClass> } from "./<lexer.superClass>.js";
 <endif>
 <namedActions.beforeLexer>
 

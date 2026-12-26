@@ -176,5 +176,6 @@ If you are migrating from `tunnelvisionlabs/antlr4ts` (`0.5.0-alpha.4` and earli
 * **Optional listener/visitor methods:** Generated `*Listener` and `*Visitor` interfaces use optional method syntax (`method?(ctx): ...`).
 * **Fluent `Parser.addParseListener`:** `Parser.addParseListener(listener)` returns `this` instead of `void`, and generated parsers override it with the grammar's specific listener type.
 * **`$token.text` fallback:** `TokenPropertyRef_text` in grammar actions now evaluates to `""` (`string`) instead of `undefined` when the token reference is null/undefined.
-* **`superClass` auto-import:** Setting `options { superClass = MyBaseParser; }` automatically emits `import { MyBaseParser } from "./MyBaseParser";`—remove any duplicate manual `@header` import for it.
+* **`superClass` auto-import:** Setting `options { superClass = MyBaseParser; }` automatically emits `import { MyBaseParser } from "./MyBaseParser.js";`—remove any duplicate manual `@header` import for it.
+* **`.js` extensions on generated relative imports:** Generated parsers, lexers, listeners, and visitors emit `.js` extensions on relative imports (e.g. `./MyGrammarListener.js`) for native Node.js ESM and TypeScript `Node16`/`NodeNext` compatibility.
 * **UTF-8 BOM stripping:** `ANTLRInputStream` now strips a leading UTF-8 BOM (`0xFEFF`) if present.
