@@ -67,8 +67,14 @@ export namespace InterpreterDataReader {
 		const result: InterpreterDataReader.InterpreterData = new InterpreterDataReader.InterpreterData();
 		result.ruleNames = [];
 
+		const proc = typeof process !== "undefined"
+			? (process as NodeJS.Process & { getBuiltinModule?: (id: string) => typeof import("fs") | undefined })
+			: undefined;
 		// eslint-disable-next-line @typescript-eslint/no-var-requires
-		const fs = require("fs") as typeof import("fs");
+		const fs = (typeof require === "function" ? require("fs") : proc?.getBuiltinModule?.("fs")) as typeof import("fs") | undefined;
+		if (!fs) {
+			throw new Error("InterpreterDataReader.parseFile requires Node.js fs access");
+		}
 		const input: Buffer = fs.readFileSync(fileName);
 		const lines = splitToLines(input);
 

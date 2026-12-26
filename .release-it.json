@@ -1,0 +1,29 @@
+{
+  "$schema": "https://unpkg.com/release-it@17/schema/release-it.json",
+  "git": {
+    "commitMessage": "chore: release v${version}",
+    "tagName": "v${version}",
+    "requireCleanWorkingDir": true
+  },
+  "github": {
+    "release": false
+  },
+  "npm": {
+    "publish": false
+  },
+  "hooks": {
+    "before:init": [
+      "npm run lint",
+      "npm --prefix runtime/typescript run build"
+    ],
+    "after:bump": [
+      "node scripts/sync-versions.js ${version}",
+      "git add lerna.json runtime/typescript/package.json tool/typescript/package.json test/package.json benchmark/package.json"
+    ],
+    "after:release": [
+      "npm run copy-runtime-extras",
+      "npm publish ./runtime/typescript --access public",
+      "npm publish ./tool/typescript --access public"
+    ]
+  }
+}
