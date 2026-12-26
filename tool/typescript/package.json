@@ -3,6 +3,9 @@
   "version": "0.5.0-dev",
   "preferGlobal": true,
   "description": "ANTLR 4 command line tool for TypeScript",
+  "engines": {
+    "node": ">=18"
+  },
   "main": "index.js",
   "files": [
     "LICENSE",
