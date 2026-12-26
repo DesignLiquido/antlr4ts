@@ -2,6 +2,9 @@
   "name": "@designliquido/antlr4ts",
   "version": "0.5.0-dev",
   "description": "ANTLR 4 runtime for JavaScript written in Typescript",
+  "engines": {
+    "node": ">=18"
+  },
   "main": "dist/index.js",
   "module": "dist-esm/index.js",
   "types": "dist/index.d.ts",
