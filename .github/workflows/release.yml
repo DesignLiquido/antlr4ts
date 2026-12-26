@@ -64,11 +64,3 @@ jobs:
         with:
           files: release-artifacts/*.tgz
           generate_release_notes: true
-
-      - name: Publish to npm
-        if: startsWith(github.ref, 'refs/tags/v') && env.NODE_AUTH_TOKEN != ''
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          npm publish ./runtime/typescript --access public
-          npm publish ./tool/typescript --access public

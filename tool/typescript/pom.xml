@@ -71,13 +71,13 @@ Licensed under the BSD-3-Clause license. See LICENSE file in the project root fo
 
     <issueManagement>
         <system>GitHub Issues</system>
-        <url>https://github.com/tunnelvisionlabs/antlr4ts/issues</url>
+        <url>https://github.com/DesignLiquido/antlr4ts/issues</url>
     </issueManagement>
 
     <scm>
-        <url>https://github.com/tunnelvisionlabs/antlr4ts/tree/master</url>
-        <connection>scm:git:git://github.com/tunnelvisionlabs/antlr4ts.git</connection>
-        <developerConnection>scm:git:git@github.com:tunnelvisionlabs/antlr4ts.git</developerConnection>
+        <url>https://github.com/DesignLiquido/antlr4ts/tree/master</url>
+        <connection>scm:git:git://github.com/DesignLiquido/antlr4ts.git</connection>
+        <developerConnection>scm:git:git@github.com:DesignLiquido/antlr4ts.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
 

@@ -24,6 +24,7 @@
     "pack-tool": "npm pack ./tool/typescript",
     "copy-runtime-extras": "node -e \"const fs=require('fs'); fs.copyFileSync('README.md','runtime/typescript/README.md'); fs.copyFileSync('LICENSE','runtime/typescript/LICENSE');\"",
     "pack-runtime": "npm run copy-runtime-extras && npm pack ./runtime/typescript",
+    "release": "release-it",
     "benchmark": "cd benchmark & npm run benchmark",
     "profile": "cd benchmark & npm run profile"
   },
@@ -56,6 +57,7 @@
     "npm-run-all": "^4.1.5",
     "prettier": "^2.8.8",
     "pretty-quick": "^2.0.1",
+    "release-it": "^17.10.0",
     "source-map-support": "^0.5.21",
     "std-mocks": "^1.0.1",
     "typescript": "^4.9.5"
