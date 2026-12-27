@@ -22,7 +22,7 @@
     ],
     "after:release": [
       "npm run copy-runtime-extras",
-      "npm publish ./runtime/typescript --access public",
+      "npm publish ./runtime/typescript --access public --ignore-scripts",
       "npm publish ./tool/typescript --access public"
     ]
   }
